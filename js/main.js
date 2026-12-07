@@ -71,3 +71,54 @@ if (recipeList) {
     });
 }
 
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const extraText = document.querySelector("#extraText");
+
+
+//show or hide the second part of the detail description.
+if (readMoreBtn && extraText) {
+    readMoreBtn.addEventListener("click", () => {
+        const isHidden = extraText.classList.toggle("d-none");
+        readMoreBtn.textContent = isHidden ? "Read more" : " Show less";
+        readMoreBtn.setAttribute("aria-pressed", !isHidden);
+    });
+}
+
+const ratingValue = document.querySelector("#ratingValue");
+const ratingDown = document.querySelector("#ratingDown");
+const ratingUp = document.querySelector("#ratingUp");
+let rating = 3;
+
+// lower the rating by one, down to one.
+if (ratingDown && ratingValue) {
+    ratingDown.addEventListener("click", () => {
+        if (rating > 1) {
+            rating = rating -1;
+            ratingValue.textContent = rating;
+        }
+    });
+}
+
+// rise the rating by one, up to five
+if (ratingUp && ratingValue) {
+    ratingUp.addEventListener("click", () => {
+        if (rating < 5) {
+            rating = rating + 1;
+            ratingValue.textContent = rating;
+        }
+    });
+}
+
+const contactForm = document.querySelector("#contactForm");
+const confirmBox = document.querySelector("#confirmBox");
+const firstName = document.querySelector("#firstName");
+
+//stop page reload and show a confirmation after a vaild form submit.
+if (contactForm && confirmBox && firstName) {
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();
+        confirmBox.textContent = `Thanks, ${firstName.value}! Your message has been received.`;
+        confirmBox.classList.remove("d-none");
+        contactForm.reset();
+    });
+}
