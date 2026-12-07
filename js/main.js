@@ -1,21 +1,73 @@
-// Lab 7 &8: Campus Cafe page (index.html). Test after each step.
-// If you use an AI tool, describe how you used it in a comment here.
+const themeBtn = document.querySelector("#themeBtn");
+const recipeList = document.querySelector("#recipeList");
+const savedCount = ducument.querySelector("#savedCount");
+let saved = 0;
 
-// PART B: CHANGE THE PAGE
-// - Set the h1 (#pageTitle) text to a title of your choice.
-// - Hide note button (#noteBtn): toggle the class d-none on #note,
-//   change the button text between "Hide note" and "Show note",
-//   and update aria-expanded.
-// - Dark mode button (#themeBtn): switch data-bs-theme on <html>
-//   between "light" and "dark", change its text, and update aria-pressed.
+//switch between Bootstrap light and dark modes.
+if (themeBtn) {
+    themeBtn.addEventListener("click",() => {
+        const root= document.documentElement;
+        const goDark = root.getAttribute("data-bs-theme") !=="dark";
+        root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+        themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+        themeBtn.setAttribute("aria-pressed", goDark);
+    });
+}
 
-// PART C: CARDS FROM THE ARRAY
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
-// - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
-// - Draw the cards into #tourList with map and join.
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
+//turn one recipe object into card and dialog HTML
+function cardHTML(r) {
+    const fullRecipeLink = r.id === 7
+    ?`<a href="detail.html" class="btn-solid theme-primary">View Full Recipe</a>` 
+    :"";
+
+    return `<div class="col-12 md:col-6 lg:col-4">
+    <article class="card h-100 recipe-card">
+    <img src="${r.image}" class="w-100" alt="${r.imageAlt}">
+    <div class="card-body">
+        <p class="recipe category">${r.category}</p>
+        <h3 class="card-title">${r.title}</h3>
+        <p class="card-text">${r.description}</p>
+        <p>${r.note}</p>
+        <div class="card-actions">
+        <button type="button" class="btn-subtle theme-secondary"
+            data-bs-toggle="dialog" data-bs-target="#recipeDialog${r.id}">Details</button>
+        <button type="button" class="btn-solid theme-primary save-btn"
+            data-id="${r.id}" aria-pressed="false">Save</button>
+    </div>
+   </div>
+</article>
+
+    <dialog class="dialog" id="recipeDialog${r.id}" aria-labelledby="recipeDialogTitle${r.id}">
+        <h2 id="recipeDialogTitle${r.id}">${r.title}</h2>
+        <p class="recipe-category">${r.category}</p>
+        <p>${r.description}</p>
+        <p>${r.note}</p>
+        <div class="dialog-actions">
+        ${fullRecipeLink}
+        <button type="button" class="btn-subtle theme-secondary"
+            data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+    </div>`;
+}
+
+//draw all recipe cards from the data array
+function renderRecipes(list) {
+    recipeList.innerHTML = list.map(cardHTML).join("");
+}
+
+if (recipeList) {
+    renderRecipes(recipes);
+
+    recipeList.addEventListener("click", event => {
+        const btn = event.target.closest(".saved-btn");
+        if (!btn) return;
+
+        const isSaved = btn.classList.toggle("is-saved");
+        btn.textContent = isSaved ? "Saved" : "Save";
+        btn.setAttribute("aria-pressed", isSaved);
+        saved = isSaved ? saved + 1 : saved -1;
+        savedCount.textContent = saved;
+    });
+}
 
