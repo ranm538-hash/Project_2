@@ -1,7 +1,82 @@
-/* Provided. You may add to it. */
-.is-saved {
-  outline: 3px solid var(--bs-primary-border);
+
+:root {
+  --warm-cream: #f6e6e3;
+  --warm-brown: #6a4b35;
+  --sage: #738066;
+  --soft-yellow: #d9a93a;
+  --space-small: 15px;
+  --space-large: 24px;
+  -radius: 16px;
+
+  --bs-primary-bg: #6a4b35;
+  --bs-primary-fg: #6a4b35;
+  --bs-primary-fg-emphasis: #4f3727;
+  --bs-primary-border: #6a4b35;
+  --bs-primary-focus-ring: #d9a93a;
+  --bs-primary-contrast: #ffffff;
 }
-.filter-btn.is-active {
-  outline: 3px solid var(--bs-primary-border);
+
+.btn-solid.theme-primary {
+  -bs-theme-bg: #6a4b35;
+  --bs-theme-border:#6a4b35;
+  --bs-theme-contrast:#ffffff;
 }
+
+.save-btn.is-saved {
+  --bs-theme-bg:#738066;
+  --bs-theme-border:#738066;
+  --bs-theme-contrast:#ffffff;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-large);
+  padding: var(--space-large);
+  background-color: var(--warm-cream);
+  border-radius: var(--radius);
+}
+
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+.hero-banner {
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+.recipe-card {
+  border-radius: var(--radius);
+}
+
+.recipe-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-category {
+  color: var(--warm-brown);
+  font-weight: bold;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  gap: var(--space-small);
+}
+
+.detail-image {
+  max-width: 100%;
+  border-radius: var(--radius) ;
+}
+
+
+
