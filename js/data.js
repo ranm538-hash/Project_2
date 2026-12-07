@@ -27,6 +27,46 @@ const recipes = [
   note:"Fresh and simple"
 },
 {
+  id:4,
+  title:"Berry Pavlova",
+  category: "Dessert",
+  description: "Meringue topped with cream, mixed berries and pistachios.",
+  image: "images/berry-pavlova.png",
+  imageAlt: "Pavlova topped with cream, strawberries, raspberries, blueberries and pistachios",
+  note: "Light and colourful"
+},
+{
+  id: 5,
+  title: "Citrus Salad",
+  category: "Salad",
+  description: "A bright salad with citrus, avocado, greens and almonds.",
+  image: "images/citrus-salad.png",
+  imageAlt: "Citrus salad with orange, grapefruit, avocado, greens and almonds.",
+  note: "Fresh and crisp"
+},
+{
+  id: 6,
+  title: "Focaccia Sandwich",
+  category: "Lunch",
+  description: "Focaccia filled with tomato, mozzarella, greens and pesto.",
+  image: "images/focaccia-sandwich.png",
+  imageAlt: "Focaccia sandwich filled with tomato, mozzarella, greens and pesto",
+  note: "Simple lunch"
+},
+{
+  id: 7,
+  title: "Lemon Tart",
+  category: "Dessert",
+  description: "Lemon tart topped with cream, a blueberries and a lemon slice.",
+  image: "images/lemon-tart.png",
+  imageAlt: "Lemon tart topped with cream, blueberries, herbs and a lemon slice ",
+  note: "Bright and creamy"
+},
+{
+  id: 8,
+  title: "Pistachio Tiramisu",
+  category: "Dessert",
+  description: "Layered tiramisu finished with crushed pistachios.",
   
 }
 ];
