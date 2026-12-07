@@ -1,12 +1,12 @@
 
 :root {
-  --warm-cream: #f6e6e3;
+  --warm-cream: #f6efe3;
   --warm-brown: #6a4b35;
   --sage: #738066;
   --soft-yellow: #d9a93a;
   --space-small: 15px;
   --space-large: 24px;
-  -radius: 16px;
+  --radius: 16px;
 
   --bs-primary-bg: #6a4b35;
   --bs-primary-fg: #6a4b35;
@@ -17,7 +17,7 @@
 }
 
 .btn-solid.theme-primary {
-  -bs-theme-bg: #6a4b35;
+  --bs-theme-bg: #6a4b35;
   --bs-theme-border:#6a4b35;
   --bs-theme-contrast:#ffffff;
 }
