@@ -43,4 +43,60 @@
   </nav>
 </header>
 
+<main class="container mt-4">
+    <h1>Contact Leah Kitchen</h1>
+    <p class="lead">Send a question or a recipe inquiry.</p>
+
+    <form id="contactForm" class="mt-4">
+        <div class="row g-4">
+            <div class="md:col-6 form-field">
+                <label for="firstName" class="form-label">First name</label>
+                <input type="text" class="form-control" id="firstName" name="firstName" required>
+            </div>
+
+            <div class="md:col-6 form-field">
+                <label for="lastName" class="form-label">Last name</label>
+                <input type="text" class="form-control" id="lastName" name="lastName" required>
+            </div>
+        </div>
+
+        <div class="form-field mt-4">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+        </div>
+        
+        <div class="form-field mt-4">
+            <label for="topic" class="form-label">Topic</label>
+            <select id="topic" class="form-control" required>
+                <option value="">Choose a topic</option>
+                <option value="recipe">Recipe question</option>
+                <option value="ingredient">Ingredient question</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-field mt-4">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-control" rows="6" required></textarea>
+        </div>
+
+        <div class="form-field mt-4">
+            <input type="checkbox" id="consent" class="check" required>
+            <label for="consent">I agree to the contacted about this message.</label>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn-solid theme-primary">Send</button>
+            <div id="confirmBox" class="d-none" role="status"></div>
+        </div>
+    </form>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>Leah Kitchen</p>
+        <p>Questions and recipe inquiries welcome!</p>
+    </div>
+</footer>
 </body>
+</html>
