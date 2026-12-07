@@ -78,5 +78,57 @@
   border-radius: var(--radius) ;
 }
 
+.dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-small);
+  margin-top: var(--space-large);
+}
 
+.recipe-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-small);
+}
 
+.info-box {
+  border: 1px solid var(--warm-brown);
+  border-radius: var(--radius);
+  padding: var(--space-small);
+}
+
+.rating-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.site-footer {
+  margin-top: var(--space-large);
+  border-top: 1px solid var(--warm-brown);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  padding: var(--space-large) 0;
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .recipe-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
