@@ -67,6 +67,17 @@ const recipes = [
   title: "Pistachio Tiramisu",
   category: "Dessert",
   description: "Layered tiramisu finished with crushed pistachios.",
-  
+  image: "images/pistachio-tiramisu.png",
+  imageAlt: "Layered tiramisu in a glass dish yopped with crushed pistachios",
+  note: "Rich and nutty"
+},
+{
+  id: 9,
+  title: "Quinoa Bowl",
+  category: "Bowl",
+  description: "Quinoa with roasted sweet potato, cucumber, tomato, greens and feta.",
+  image: "images/quinoa-bowl.png",
+  imageAlt: "Quinoa bowl with roasted sweet potato, cucumber, tomatoes, greens and feta",
+  note: "Colourful and filling"
 }
 ];
