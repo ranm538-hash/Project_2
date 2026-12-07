@@ -1,6 +1,6 @@
 const themeBtn = document.querySelector("#themeBtn");
 const recipeList = document.querySelector("#recipeList");
-const savedCount = ducument.querySelector("#savedCount");
+const savedCount = document.querySelector("#savedCount");
 let saved = 0;
 
 //switch between Bootstrap light and dark modes.
