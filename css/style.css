@@ -45,6 +45,12 @@
   align-items: flex-start;
 }
 
+.hero-copy h1,
+.hero-copy p {
+  color: #222222;
+}
+
+
 
 .hero-banner {
   max-width: 100%;

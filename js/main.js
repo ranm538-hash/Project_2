@@ -24,7 +24,7 @@ function cardHTML(r) {
     <article class="card h-100 recipe-card">
     <img src="${r.image}" class="w-100" alt="${r.imageAlt}">
     <div class="card-body">
-        <p class="recipe category">${r.category}</p>
+        <p class="recipe-category">${r.category}</p>
         <h3 class="card-title">${r.title}</h3>
         <p class="card-text">${r.description}</p>
         <p>${r.note}</p>
