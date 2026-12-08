@@ -60,7 +60,7 @@ if (recipeList) {
     renderRecipes(recipes);
 
     recipeList.addEventListener("click", event => {
-        const btn = event.target.closest(".saved-btn");
+        const btn = event.target.closest(".save-btn");
         if (!btn) return;
 
         const isSaved = btn.classList.toggle("is-saved");
@@ -112,13 +112,27 @@ if (ratingUp && ratingValue) {
 const contactForm = document.querySelector("#contactForm");
 const confirmBox = document.querySelector("#confirmBox");
 const firstName = document.querySelector("#firstName");
+const message = document.querySelector("#message");
+const messageCount = document.querySelector("#messageCount");
 
-//stop page reload and show a confirmation after a vaild form submit.
+//update the character count as the user edits the message
+if (message && messageCount) {
+    message.addEventListener("input", () => {
+        messageCount.textContent =`${message.value.length} characters`;
+    });
+}
+
+//show confirmation and reset the form after a valid submission
 if (contactForm && confirmBox && firstName) {
     contactForm.addEventListener("submit", event => {
         event.preventDefault();
-        confirmBox.textContent = `Thanks, ${firstName.value}! Your message has been received.`;
+        confirmBox.textContent= `Thanks, ${firstName.value}! Your message has been received.`;
         confirmBox.classList.remove("d-none");
         contactForm.reset();
+
+        if (messageCount) {
+            messageCount.textContent = "0 characters";
+        }
     });
 }
+
