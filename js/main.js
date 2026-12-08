@@ -80,7 +80,7 @@ if (readMoreBtn && extraText) {
     readMoreBtn.addEventListener("click", () => {
         const isHidden = extraText.classList.toggle("d-none");
         readMoreBtn.textContent = isHidden ? "Read more" : " Show less";
-        readMoreBtn.setAttribute("aria-pressed", !isHidden);
+        readMoreBtn.setAttribute("aria-expanded", !isHidden);
     });
 }
 
