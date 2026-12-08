@@ -114,6 +114,8 @@
 .site-footer {
   margin-top: var(--space-large);
   border-top: 1px solid var(--warm-brown);
+  background-color: var(--warm-cream);
+  color: var(--warm-brown);
 }
 
 .footer-inner {
